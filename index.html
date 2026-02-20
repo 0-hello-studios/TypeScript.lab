@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TS.LAB — Learn TypeScript</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+
+:root{--bg:#0c0a12;--bg2:#12101c;--bg3:#1a1728;--bg4:#221f33;--bdr:#2a2640;--g:#3178c6;--gd:#1e5a9e;--gg:rgba(49,120,198,.15);--y:#facc15;--yd:rgba(250,204,21,.08);--b:#38bdf8;--bd:rgba(56,189,248,.08);--r:#f87171;--p:#a78bfa;--o:#fb923c;--t1:#e8e4f0;--t2:#9e98b0;--t3:#5a5470}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Space Mono',monospace;background:var(--bg);color:var(--t1);min-height:100vh}
+body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.03) 2px,rgba(0,0,0,.03) 4px);pointer-events:none;z-index:9999}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:0 0}::-webkit-scrollbar-thumb{background:var(--bdr);border-radius:4px}
+header{padding:14px 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--bdr);background:var(--bg2);position:sticky;top:0;z-index:100}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-icon{width:32px;height:32px;background:var(--g);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--bg);font-family:'Syne',sans-serif}
+.logo-text{font-family:'Syne',sans-serif;font-size:18px;font-weight:800}.logo-text span{color:var(--g)}
+.hdr-r{display:flex;align-items:center;gap:16px;font-size:11px;color:var(--t2)}
+.xp{background:var(--gg);border:1px solid var(--gd);padding:3px 10px;border-radius:12px;color:var(--g);font-weight:600}
+.pbar{width:120px;height:4px;background:var(--bg3);border-radius:2px;overflow:hidden}.pbar-f{height:100%;background:var(--g);transition:width .5s;border-radius:2px}
+.app{display:grid;grid-template-columns:250px 1fr;height:calc(100vh - 53px)}
+.sb{background:var(--bg2);border-right:1px solid var(--bdr);overflow-y:auto;padding:8px 0}
+.sb-sec{padding:12px 16px 4px;font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;color:var(--t3)}
+.sb-i{display:flex;align-items:center;gap:10px;padding:7px 16px;cursor:pointer;font-size:12px;color:var(--t2);transition:all .1s;border-left:2px solid transparent}
+.sb-i:hover{background:var(--bg4);color:var(--t1)}
+.sb-i.act{background:var(--gg);border-left-color:var(--g);color:var(--g)}
+.sb-i.done .si-n{background:var(--g);color:var(--bg)}
+.si-n{width:20px;height:20px;border-radius:5px;background:var(--bg3);border:1px solid var(--bdr);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:600;flex-shrink:0}
+.main{overflow-y:auto}.lv{max-width:900px;margin:0 auto;padding:32px 40px 60px}
+.l-badge{display:inline-flex;align-items:center;gap:5px;background:var(--gg);border:1px solid var(--gd);padding:3px 10px;border-radius:14px;font-size:10px;color:var(--g);margin-bottom:12px}
+.l-title{font-family:'Syne',sans-serif;font-size:26px;font-weight:700;margin-bottom:6px}
+.l-desc{color:var(--t2);font-size:13px;line-height:1.7;margin-bottom:24px}
+.blk{background:var(--bg3);border:1px solid var(--bdr);border-radius:10px;padding:20px;margin-bottom:16px}
+.blk h3{font-family:'Syne',sans-serif;font-size:14px;font-weight:600;margin-bottom:8px}
+.blk p,.blk li{font-size:12.5px;line-height:1.7;color:var(--t2)}
+.blk code{background:var(--bg);padding:1px 6px;border-radius:3px;font-size:11.5px;color:var(--g);border:1px solid var(--bdr)}
+.cds{background:var(--bg);border:1px solid var(--bdr);border-radius:6px;padding:12px 14px;margin:10px 0;font-size:12px;line-height:1.65;white-space:pre;overflow-x:auto;color:var(--t1)}
+.tip{background:var(--yd);border:1px solid rgba(250,204,21,.15);border-radius:8px;padding:12px 16px;margin-bottom:16px;font-size:12px;color:var(--t2);line-height:1.6}.tip strong{color:var(--y)}
+.note{background:var(--bd);border:1px solid rgba(56,189,248,.15);border-radius:8px;padding:12px 16px;margin-bottom:16px;font-size:12px;color:var(--t2);line-height:1.6}.note strong{color:var(--b)}
+/* Visual demo */
+.vd{background:var(--bg3);border:1px solid var(--bdr);border-radius:10px;padding:20px;margin-bottom:16px}
+.vd h3{font-family:'Syne',sans-serif;font-size:14px;font-weight:600;margin-bottom:12px}
+.vd-ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}
+.vd-ctrl label{font-size:11px;color:var(--t2)}
+.vd-ctrl input,.vd-ctrl select{background:var(--bg);border:1px solid var(--bdr);color:var(--t1);padding:4px 8px;border-radius:5px;font-family:inherit;font-size:12px;outline:none}
+.vd-ctrl input[type=range]{width:120px;accent-color:var(--g)}
+.vd-ctrl input[type=number]{width:55px}
+.vd-ctrl input[type=text]{width:140px}
+.vd-ctrl button{all:unset;cursor:pointer;padding:3px 10px;border-radius:5px;font-size:11px;font-family:inherit}
+.vd-out{background:var(--bg);border:1px solid var(--bdr);border-radius:8px;padding:16px;font-size:13px;line-height:1.7;min-height:50px;transition:all .2s}
+.hl{background:var(--gg);border:1px solid var(--gd);padding:1px 4px;border-radius:3px;color:var(--g)}
+.dm{color:var(--t3)}.ac{color:var(--y)}
+.mem-boxes{display:flex;flex-wrap:wrap;gap:10px}
+.mem-box{background:var(--bg2);border:1px solid var(--bdr);border-radius:8px;padding:10px 14px;min-width:70px;text-align:center;transition:all .3s}
+.mem-box.on{border-color:var(--g);box-shadow:0 0 12px var(--gg)}
+.mb-l{font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.mb-v{font-size:16px;font-weight:600;color:var(--t1)}.mb-t{font-size:9px;color:var(--t3);margin-top:2px}
+.arr-vis{display:flex;gap:2px;flex-wrap:wrap}
+.arr-c{background:var(--bg2);border:1px solid var(--bdr);border-radius:5px;padding:6px 10px;font-size:12px;text-align:center;min-width:32px;transition:all .2s;position:relative}
+.arr-c.sel{border-color:var(--g);background:var(--gg);color:var(--g)}
+.arr-c .idx{position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:8px;color:var(--t3)}
+/* Sandbox */
+.sbx{background:var(--bg3);border:1px solid var(--bdr);border-radius:10px;overflow:hidden;margin-bottom:16px}
+.sbx-h{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;background:var(--bg2);border-bottom:1px solid var(--bdr);font-size:11px}
+.sbx-lbl{color:var(--g);font-weight:600;display:flex;align-items:center;gap:6px}
+.sbx-lbl::before{content:'';width:7px;height:7px;background:var(--g);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.sbx-run{background:var(--g);color:var(--bg);border:none;padding:4px 12px;border-radius:5px;font-family:inherit;font-size:11px;font-weight:600;cursor:pointer}
+.sbx-run:hover{filter:brightness(1.1)}
+.sbx-body{display:grid;grid-template-columns:1fr 1fr;min-height:140px}
+.sbx-code{border-right:1px solid var(--bdr)}
+.sbx-code textarea{width:100%;height:100%;min-height:140px;background:0 0;border:none;outline:none;color:var(--t1);font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.65;padding:12px 14px;resize:vertical;tab-size:4;white-space:pre}
+.sbx-out{padding:12px 14px;font-size:12px;line-height:1.65;color:var(--t2);overflow:auto;max-height:300px}
+.sbx-out .succ{color:var(--g)}.sbx-out .err{color:var(--r)}.sbx-out .inf{color:var(--b);font-style:italic}
+.nav-row{display:flex;gap:8px;margin-top:28px}
+.nav-btn{flex:1;padding:10px;border-radius:8px;border:1px solid var(--bdr);background:var(--bg3);color:var(--t2);font-family:inherit;font-size:12px;cursor:pointer;transition:all .15s}
+.nav-btn:hover{background:var(--bg4);color:var(--t1)}
+.nav-btn.pri{background:var(--g);color:var(--bg);border-color:var(--g);font-weight:600}
+/* Tabs */
+.tabs{display:flex;gap:4px}
+.tab{all:unset;cursor:pointer;padding:6px 16px;border-radius:6px;font-family:inherit;font-size:12px;color:var(--t2);transition:all .15s}
+.tab:hover{background:var(--bg4);color:var(--t1)}
+.tab.act{background:var(--gg);color:var(--g);font-weight:600}
+#robotView{display:none}
+/* Robot Grid */
+.robot-app{display:grid;grid-template-columns:1fr 1fr;height:calc(100vh - 53px);overflow:hidden}
+.robot-left{display:flex;flex-direction:column;border-right:1px solid var(--bdr)}
+.robot-grid-wrap{flex:1;display:flex;align-items:center;justify-content:center;background:var(--bg);padding:20px;position:relative;overflow:hidden}
+.robot-grid{position:relative;display:grid;gap:1px;background:var(--bdr);border:2px solid var(--bdr);border-radius:8px;overflow:hidden}
+.robot-cell{width:48px;height:48px;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:22px;position:relative;transition:background .2s}
+.robot-cell.wall{background:#1a1a2e}
+.robot-cell.gem{background:var(--bg2)}
+.robot-cell.goal{background:rgba(34,197,94,.05)}
+.robot-cell.path{background:rgba(56,189,248,.04)}
+.robot-cell.visited{background:rgba(167,139,250,.06)}
+.robot-bot{position:absolute;font-size:28px;transition:all .25s ease;z-index:10;filter:drop-shadow(0 0 8px var(--gg))}
+.robot-info{padding:12px 20px;background:var(--bg2);border-top:1px solid var(--bdr);display:flex;justify-content:space-between;align-items:center;font-size:12px}
+.robot-level-info{display:flex;align-items:center;gap:12px}
+.robot-level-badge{background:var(--gg);border:1px solid var(--gd);padding:3px 10px;border-radius:12px;color:var(--g);font-weight:600;font-size:11px}
+.robot-objective{color:var(--t2);font-size:11px;max-width:300px}
+/* Robot editor */
+.robot-right{display:flex;flex-direction:column;background:var(--bg)}
+.robot-toolbar{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--bg2);border-bottom:1px solid var(--bdr)}
+.robot-toolbar-left{display:flex;align-items:center;gap:10px;font-size:12px}
+.robot-toolbar-left .dot{width:8px;height:8px;border-radius:50%;background:var(--g)}
+.robot-run{background:var(--g);color:var(--bg);border:none;padding:6px 16px;border-radius:6px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px}
+.robot-run:hover{filter:brightness(1.1)}
+.robot-run:disabled{opacity:.5;cursor:not-allowed}
+.robot-speed{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--t2)}
+.robot-speed select{background:var(--bg);border:1px solid var(--bdr);color:var(--t1);padding:3px 6px;border-radius:4px;font-family:inherit;font-size:11px}
+.robot-editor{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.robot-editor textarea{flex:1;background:transparent;border:none;outline:none;color:var(--t1);font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.65;padding:16px;resize:none;tab-size:4;white-space:pre}
+.robot-console{border-top:1px solid var(--bdr);background:var(--bg2);min-height:100px;max-height:160px;overflow-y:auto;padding:10px 16px;font-size:12px;line-height:1.6;color:var(--t2)}
+.robot-console .rc-ok{color:var(--g)}.robot-console .rc-err{color:var(--r)}.robot-console .rc-info{color:var(--b)}
+.robot-levels{display:flex;gap:4px;flex-wrap:wrap}
+.robot-lvl-btn{all:unset;cursor:pointer;width:28px;height:28px;border-radius:6px;background:var(--bg3);border:1px solid var(--bdr);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:var(--t2);transition:all .15s}
+.robot-lvl-btn:hover{background:var(--bg4);color:var(--t1)}
+.robot-lvl-btn.cur{background:var(--gg);border-color:var(--gd);color:var(--g)}
+.robot-lvl-btn.beat{background:var(--g);color:var(--bg)}
+/* API ref panel */
+.robot-api{padding:12px 16px;background:var(--bg2);border-bottom:1px solid var(--bdr);font-size:11px;color:var(--t2);max-height:120px;overflow-y:auto}
+.robot-api code{background:var(--bg);padding:1px 5px;border-radius:3px;font-size:10.5px;color:var(--g);border:1px solid var(--bdr)}
+@media(max-width:768px){.app{grid-template-columns:1fr}.sb{display:none}.lv{padding:20px}.sbx-body{grid-template-columns:1fr}.sbx-out{border-top:1px solid var(--bdr)}}
+
+</style></head><body>
+<header>
+<div class="logo"><div class="logo-text" style="font-size:18px">TS<span>.LAB</span></div></div>
+<div class="tabs"><button class="tab act" id="tab-learn" onclick="switchTab('learn')">📖 Learn</button><button class="tab" id="tab-robot" onclick="switchTab('robot')">🤖 Robot</button></div>
+<div class="hdr-r"><div class="pbar"><div class="pbar-f" id="pbar" style="width:0%"></div></div><span id="ptxt">0/18</span><div class="xp" id="xpb">0 XP</div></div>
+</header>
+<div id="learnView" class="app"><nav class="sb" id="sb"></nav><div class="main" id="main"></div></div>
+<div id="robotView" class="robot-app">
+<div class="robot-left">
+<div class="robot-grid-wrap"><div style="position:relative;display:inline-block"><div id="robotGrid" class="robot-grid"></div><div id="robotBot" class="robot-bot">🤖</div></div></div>
+<div class="robot-info">
+<div class="robot-level-info"><div class="robot-level-badge" id="rLevelBadge">Level 1</div><div class="robot-levels" id="rLevelBtns"></div></div>
+<div class="robot-objective" id="rObjective">Move the robot to the green goal.</div>
+</div>
+</div>
+<div class="robot-right">
+<div class="robot-toolbar">
+<div class="robot-toolbar-left"><span class="dot"></span><span>robot.cpp</span></div>
+<div style="display:flex;gap:10px;align-items:center">
+<div class="robot-speed"><span>Speed:</span><select id="rSpeed"><option value="300">Normal</option><option value="150">Fast</option><option value="50">Turbo</option><option value="600">Slow</option></select></div>
+<button class="robot-run" id="rRunBtn" onclick="robotRun()">▶ Run</button>
+<button class="robot-run" style="background:var(--bg3);color:var(--t2);border:1px solid var(--bdr)" onclick="robotReset()">↺ Reset</button>
+</div>
+</div>
+<div class="robot-api" id="rApiRef"></div>
+<div class="robot-editor"><textarea id="rCode" spellcheck="false" placeholder="// Write C++ to control the robot..."></textarea></div>
+<div class="robot-console" id="rConsole"><span class="rc-info">Write C++ and press Run.</span></div>
+</div>
+</div>
+<script>
+const L=[
+{t:"Hello TypeScript",c:"Basics",desc:"TypeScript = JavaScript + types. Compiles to JS. Catches bugs at compile time.",
+code:'// TypeScript adds type annotations to JS\nlet message: string = "Hello, World!";\nlet score: number = 100;\nlet alive: boolean = true;\n\nconsole.log(message);\nconsole.log(`Score: ${score}`);\nconsole.log(`Alive: ${alive}`);\n\n// Type inference (no annotation needed)\nlet name = "Alex";      // inferred as string\nlet count = 42;          // inferred as number\nlet items = [1, 2, 3];   // inferred as number[]',
+extra:'<div class="tip"><strong>💡</strong> You don\'t need to annotate everything. TypeScript infers types from values. Add annotations when inference isn\'t clear enough.</div>'},
+
+{t:"Basic Types",c:"Basics",desc:"Primitives, arrays, tuples, and special types.",
+vis:{title:"Type checker",ctrl:'<label>Value: <input type="text" id="v_tc" value="42" oninput="uv(1)" style="width:120px"></label>',
+fn:()=>{const v=E('v_tc').value.trim();let t='unknown';if(v==='true'||v==='false')t='boolean';else if(v==='null')t='null';else if(v==='undefined')t='undefined';else if(/^-?\d+$/.test(v))t='number';else if(/^-?\d*\.\d+$/.test(v))t='number';else if(/^['"]/.test(v))t='string';else if(/^\[/.test(v))t='array';else if(/^\{/.test(v))t='object';return`<div class="mem-boxes"><div class="mem-box on"><div class="mb-l">Value</div><div class="mb-v">${H(v)}</div></div><div class="mem-box on"><div class="mb-l">Type</div><div class="mb-v" style="color:var(--g)">${t}</div></div></div>`}},
+code:'// Primitives\nlet n: number = 42;\nlet s: string = "hello";\nlet b: boolean = true;\nlet big: bigint = 100n;\n\n// Arrays\nlet nums: number[] = [1, 2, 3];\nlet names: Array<string> = ["a", "b"];\n\n// Tuple (fixed length, mixed types)\nlet pair: [string, number] = ["Alice", 95];\n\n// Special types\nlet anything: any = "no type checking";  // avoid!\nlet unknown: unknown = getData();  // safer than any\nlet nothing: void = undefined;     // functions that return nothing\nlet never: never = throwError();   // functions that never return\n\n// Literal types\nlet direction: "up" | "down" = "up";\nlet dice: 1 | 2 | 3 | 4 | 5 | 6 = 3;'},
+
+{t:"Interfaces",c:"Types",desc:"Define the shape of objects. The bread and butter of TypeScript.",
+code:'interface Player {\n    name: string;\n    hp: number;\n    level: number;\n    guild?: string;       // optional\n    readonly id: number;  // can\'t change after creation\n}\n\nfunction greet(player: Player): string {\n    return `Hello ${player.name} (Lv.${player.level})`;\n}\n\nconst hero: Player = {\n    id: 1,\n    name: "Hero",\n    hp: 100,\n    level: 5,\n};\n\nconsole.log(greet(hero));\n\n// Extending interfaces\ninterface Enemy extends Player {\n    loot: string[];\n    aggro: boolean;\n}\n\n// Index signature\ninterface StringMap {\n    [key: string]: string;\n}\nconst env: StringMap = { NODE_ENV: "prod", PORT: "3000" };'},
+
+{t:"Type Aliases",c:"Types",desc:"Name any type. Use with unions, intersections, and complex types.",
+code:'// Simple alias\ntype ID = string | number;\ntype Callback = (data: string) => void;\n\n// Union types (OR)\ntype Result = "success" | "error" | "pending";\ntype Value = string | number | boolean;\n\nfunction format(val: Value): string {\n    if (typeof val === "string") return val.toUpperCase();\n    if (typeof val === "number") return val.toFixed(2);\n    return val ? "yes" : "no";\n}\n\n// Intersection types (AND)\ntype Named = { name: string };\ntype Aged = { age: number };\ntype Person = Named & Aged;\n\nconst p: Person = { name: "Alice", age: 30 };\n\n// Template literal types\ntype EventName = `on${\"Click\" | \"Hover\" | \"Focus\"}`;\n// = "onClick" | "onHover" | "onFocus"'},
+
+{t:"Functions",c:"Types",desc:"Type parameters, return types, overloads.",
+code:'// Typed parameters and return\nfunction add(a: number, b: number): number {\n    return a + b;\n}\n\n// Arrow function with types\nconst multiply = (a: number, b: number): number => a * b;\n\n// Optional and default params\nfunction greet(name: string, greeting = "Hello"): string {\n    return `${greeting}, ${name}!`;\n}\n\n// Rest params\nfunction sum(...nums: number[]): number {\n    return nums.reduce((a, b) => a + b, 0);\n}\n\n// Function type\ntype MathOp = (a: number, b: number) => number;\nconst divide: MathOp = (a, b) => a / b;\n\n// Void\nfunction log(msg: string): void {\n    console.log(msg);\n}\n\nconsole.log(add(2, 3));\nconsole.log(greet("Hero"));\nconsole.log(sum(1, 2, 3, 4, 5));'},
+
+{t:"Generics",c:"Types",desc:"Write reusable code that works with any type. Type-safe.",
+code:'// Generic function\nfunction first<T>(arr: T[]): T | undefined {\n    return arr[0];\n}\n\nconsole.log(first([1, 2, 3]));       // number\nconsole.log(first(["a", "b"]));      // string\n\n// Generic interface\ninterface Response<T> {\n    data: T;\n    status: number;\n    message: string;\n}\n\ntype UserResponse = Response<{ name: string; email: string }>;\n\n// Constraints\nfunction getLength<T extends { length: number }>(item: T): number {\n    return item.length;\n}\ngetLength("hello");   // OK\ngetLength([1, 2, 3]); // OK\n// getLength(42);     // Error: number has no .length\n\n// Multiple type params\nfunction pair<A, B>(a: A, b: B): [A, B] {\n    return [a, b];\n}\nconst p = pair("hero", 100); // [string, number]'},
+
+{t:"Narrowing",c:"Control Flow",desc:"TypeScript tracks types through control flow. <code>typeof</code>, <code>in</code>, type guards.",
+code:'// typeof narrowing\nfunction format(val: string | number): string {\n    if (typeof val === "string") {\n        return val.toUpperCase(); // TS knows it\'s string\n    }\n    return val.toFixed(2); // TS knows it\'s number\n}\n\n// in operator\ninterface Circle { radius: number }\ninterface Rect { width: number; height: number }\ntype Shape = Circle | Rect;\n\nfunction area(s: Shape): number {\n    if ("radius" in s) {\n        return Math.PI * s.radius ** 2;\n    }\n    return s.width * s.height;\n}\n\n// Custom type guard\nfunction isString(val: unknown): val is string {\n    return typeof val === "string";\n}\n\nfunction process(val: unknown) {\n    if (isString(val)) {\n        console.log(val.toUpperCase()); // TS knows string!\n    }\n}\n\nconsole.log(format("hello"));\nconsole.log(area({ radius: 5 }));'},
+
+{t:"Discriminated Unions",c:"Control Flow",desc:"Tagged unions with exhaustive checking. The pattern for state machines.",
+code:'// Each variant has a literal "kind" field\ntype Action =\n    | { kind: "move"; x: number; y: number }\n    | { kind: "attack"; target: string; damage: number }\n    | { kind: "heal"; amount: number }\n    | { kind: "quit" };\n\nfunction handle(action: Action): string {\n    switch (action.kind) {\n        case "move":\n            return `Move to (${action.x}, ${action.y})`;\n        case "attack":\n            return `Attack ${action.target} for ${action.damage}`;\n        case "heal":\n            return `Heal ${action.amount} HP`;\n        case "quit":\n            return "Goodbye!";\n    }\n}\n\n// State machine\ntype State =\n    | { status: "idle" }\n    | { status: "loading" }\n    | { status: "success"; data: string }\n    | { status: "error"; message: string };\n\nfunction render(state: State): string {\n    switch (state.status) {\n        case "idle": return "Ready";\n        case "loading": return "Loading...";\n        case "success": return state.data;\n        case "error": return `Error: ${state.message}`;\n    }\n}',
+extra:'<div class="tip"><strong>💡</strong> Discriminated unions + switch = exhaustive checking. Add a new variant? TS shows every place you need to handle it.</div>'},
+
+{t:"Enums",c:"Data Types",desc:"Named constants. Prefer <code>const enum</code> or union types in most cases.",
+code:'// Numeric enum\nenum Direction {\n    Up,      // 0\n    Down,    // 1\n    Left,    // 2\n    Right,   // 3\n}\n\n// String enum (preferred)\nenum Status {\n    Active = "ACTIVE",\n    Inactive = "INACTIVE",\n    Pending = "PENDING",\n}\n\nfunction move(dir: Direction) {\n    console.log(`Moving ${Direction[dir]}`);\n}\nmove(Direction.Up);\n\n// const enum (inlined at compile time)\nconst enum Color {\n    Red = "#ff0000",\n    Green = "#00ff00",\n    Blue = "#0000ff",\n}\n\n// Often better: union type\ntype Dir = "up" | "down" | "left" | "right";\nfunction go(d: Dir) { console.log(d); }\ngo("up");'},
+
+{t:"Classes",c:"Data Types",desc:"Full class support with access modifiers, abstract classes.",
+vis:{title:"Object inspector",ctrl:'<label>name:<input type="text" id="v_pn" value="Hero" oninput="uv(9)" style="width:70px"></label> <label>hp:<input type="number" id="v_ph" value="100" oninput="uv(9)" style="width:55px"></label> <button onclick="E(\'v_ph\').value=Math.max(0,parseInt(E(\'v_ph\').value)-25);uv(9)" style="background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.3);color:var(--r)">damage(25)</button>',
+fn:()=>{const n=E('v_pn').value,hp=parseInt(E('v_ph').value)||0,alive=hp>0;return`<div style="border:1px solid ${alive?'var(--gd)':'var(--r)'};border-radius:8px;padding:12px;background:${alive?'var(--gg)':'rgba(248,113,113,.08)'}"><div style="font-size:10px;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px" class="dm">Player instance</div><div class="mem-boxes"><div class="mem-box"><div class="mb-l">name</div><div class="mb-v">"${H(n)}"</div></div><div class="mem-box"><div class="mb-l">hp</div><div class="mb-v" style="color:${hp>50?'var(--g)':hp>20?'var(--y)':'var(--r)'}">${hp}</div></div><div class="mem-box"><div class="mb-l">isAlive</div><div class="mb-v" style="color:${alive?'var(--g)':'var(--r)'}">${alive}</div></div></div></div>`}},
+code:'class Player {\n    // Parameter properties shorthand\n    constructor(\n        public readonly name: string,\n        private hp: number,\n        protected level: number = 1\n    ) {}\n\n    takeDamage(amount: number): void {\n        this.hp = Math.max(0, this.hp - amount);\n        console.log(`${this.name} took ${amount}! HP: ${this.hp}`);\n    }\n\n    get isAlive(): boolean { return this.hp > 0; }\n    get health(): number { return this.hp; }\n}\n\n// Inheritance\nclass Mage extends Player {\n    constructor(name: string, hp: number, public mana: number) {\n        super(name, hp, 1);\n    }\n\n    cast(spell: string): void {\n        if (this.mana >= 10) {\n            this.mana -= 10;\n            console.log(`${this.name} casts ${spell}!`);\n        }\n    }\n}\n\nconst p = new Player("Hero", 100);\np.takeDamage(30);\nconsole.log(p.isAlive);'},
+
+{t:"Utility Types",c:"Advanced Types",desc:"Built-in type transformers. <code>Partial</code>, <code>Pick</code>, <code>Omit</code>, <code>Record</code>.",
+code:'interface User {\n    id: number;\n    name: string;\n    email: string;\n    role: "admin" | "user";\n}\n\n// Partial: all fields optional\ntype UpdateUser = Partial<User>;\nconst patch: UpdateUser = { name: "New Name" };\n\n// Required: all fields required\ntype FullUser = Required<User>;\n\n// Pick: select specific fields\ntype UserPreview = Pick<User, "id" | "name">;\n\n// Omit: remove specific fields\ntype PublicUser = Omit<User, "email">;\n\n// Record: key-value map\ntype Scores = Record<string, number>;\nconst s: Scores = { alice: 95, bob: 87 };\n\n// Readonly: immutable\ntype FrozenUser = Readonly<User>;\n\n// ReturnType / Parameters\nfunction createUser(name: string, age: number) {\n    return { name, age, id: Math.random() };\n}\ntype NewUser = ReturnType<typeof createUser>;\ntype Args = Parameters<typeof createUser>;'},
+
+{t:"Mapped Types",c:"Advanced Types",desc:"Transform types programmatically. Build types from other types.",
+code:'// Mapped type: transform each property\ntype Nullable<T> = {\n    [K in keyof T]: T[K] | null;\n};\n\ninterface Config {\n    host: string;\n    port: number;\n    debug: boolean;\n}\n\ntype NullableConfig = Nullable<Config>;\n// { host: string | null; port: number | null; ... }\n\n// Conditional types\ntype IsString<T> = T extends string ? "yes" : "no";\ntype A = IsString<string>;  // "yes"\ntype B = IsString<number>;  // "no"\n\n// Extract / Exclude\ntype T1 = Extract<"a" | "b" | "c", "a" | "c">;  // "a" | "c"\ntype T2 = Exclude<"a" | "b" | "c", "a">;         // "b" | "c"\n\n// infer keyword\ntype UnpackPromise<T> = T extends Promise<infer U> ? U : T;\ntype X = UnpackPromise<Promise<string>>;  // string\ntype Y = UnpackPromise<number>;           // number'},
+
+{t:"Template Literals",c:"Advanced Types",desc:"Type-level string manipulation. Build types from string patterns.",
+code:'// Template literal types\ntype Color = "red" | "blue" | "green";\ntype Size = "sm" | "md" | "lg";\n\n// Combine all possibilities\ntype ClassName = `${Size}-${Color}`;\n// "sm-red" | "sm-blue" | "sm-green" | "md-red" | ...\n\n// Event handlers\ntype EventName = "click" | "focus" | "blur";\ntype Handler = `on${Capitalize<EventName>}`;\n// "onClick" | "onFocus" | "onBlur"\n\n// String manipulation types\ntype Upper = Uppercase<"hello">;     // "HELLO"\ntype Lower = Lowercase<"HELLO">;     // "hello"\ntype Cap = Capitalize<"hello">;      // "Hello"\ntype Uncap = Uncapitalize<"Hello">;  // "hello"\n\n// Practical: CSS properties\ntype CSSProp = `--${string}`;\nconst custom: CSSProp = "--primary-color"; // OK\n// const bad: CSSProp = "color";  // Error'},
+
+{t:"Type Assertions",c:"Practical",desc:"Tell TS you know more than it does. Use sparingly.",
+code:'// as keyword (preferred)\nconst input = document.getElementById("name") as HTMLInputElement;\nconsole.log(input.value);\n\n// Non-null assertion (!)\nconst el = document.querySelector(".btn")!;\n\n// const assertion (narrow to literal)\nconst config = {\n    url: "https://api.example.com",\n    method: "GET",\n} as const;\n// config.method is "GET", not string\n\n// Satisfies (TS 4.9+) — validates without widening\nconst palette = {\n    red: "#ff0000",\n    green: "#00ff00",\n    blue: "#0000ff",\n} satisfies Record<string, string>;\n\n// palette.red is still "#ff0000" (not just string)\nconsole.log(palette.red.toUpperCase());\n\n// When you really need to force it\n// const x = someValue as unknown as TargetType;'},
+
+{t:"Async Types",c:"Practical",desc:"Typing promises, async/await, and async patterns.",
+code:'// Async function returns Promise<T>\nasync function fetchUser(id: number): Promise<User> {\n    const res = await fetch(`/api/users/${id}`);\n    if (!res.ok) throw new Error(`HTTP ${res.status}`);\n    return res.json() as Promise<User>;\n}\n\ninterface User {\n    id: number;\n    name: string;\n}\n\n// Generic async helper\nasync function fetchJSON<T>(url: string): Promise<T> {\n    const res = await fetch(url);\n    return res.json() as Promise<T>;\n}\n\n// Error handling pattern\ntype Result<T, E = Error> =\n    | { ok: true; data: T }\n    | { ok: false; error: E };\n\nasync function safeFetch<T>(url: string): Promise<Result<T>> {\n    try {\n        const data = await fetchJSON<T>(url);\n        return { ok: true, data };\n    } catch (e) {\n        return { ok: false, error: e as Error };\n    }\n}'},
+
+{t:"Zod & Validation",c:"Practical",desc:"Runtime validation with type inference. Schema = single source of truth.",
+code:'// With Zod (most popular validation lib)\nimport { z } from "zod";\n\n// Define schema\nconst UserSchema = z.object({\n    name: z.string().min(1).max(50),\n    email: z.string().email(),\n    age: z.number().int().min(0).max(150),\n    role: z.enum(["admin", "user"]),\n});\n\n// Infer TypeScript type FROM the schema\ntype User = z.infer<typeof UserSchema>;\n// { name: string; email: string; age: number; role: "admin" | "user" }\n\n// Validate at runtime\nfunction createUser(input: unknown): User {\n    return UserSchema.parse(input); // throws if invalid\n}\n\n// Safe parse (no throw)\nconst result = UserSchema.safeParse(data);\nif (result.success) {\n    console.log(result.data.name); // fully typed!\n} else {\n    console.log(result.error.issues);\n}',
+extra:'<div class="tip"><strong>💡</strong> Zod gives you runtime validation AND compile-time types from a single schema. No duplication.</div>'},
+
+{t:"Module Patterns",c:"Patterns",desc:"Organizing TypeScript code with modules and barrel exports.",
+code:'// types.ts — shared types\nexport interface Player {\n    id: string;\n    name: string;\n    hp: number;\n}\n\nexport type GameState = "menu" | "playing" | "paused";\n\n// utils.ts — typed utilities\nexport function clamp(val: number, min: number, max: number): number {\n    return Math.min(max, Math.max(min, val));\n}\n\nexport function assertNever(x: never): never {\n    throw new Error(`Unexpected: ${x}`);\n}\n\n// barrel export (index.ts)\nexport * from "./types";\nexport * from "./utils";\nexport { PlayerService } from "./services/player";\n\n// Usage\n// import { Player, clamp } from "./game";\n// import type { GameState } from "./game";  // type-only import'},
+
+{t:"Common Patterns",c:"Patterns",desc:"TypeScript patterns used in production codebases.",
+code:'// Builder pattern with types\nclass QueryBuilder<T> {\n    private filters: Array<(item: T) => boolean> = [];\n    private sortKey?: keyof T;\n\n    where(fn: (item: T) => boolean): this {\n        this.filters.push(fn);\n        return this;\n    }\n\n    orderBy(key: keyof T): this {\n        this.sortKey = key;\n        return this;\n    }\n\n    execute(data: T[]): T[] {\n        let result = data.filter(item =>\n            this.filters.every(fn => fn(item))\n        );\n        if (this.sortKey) {\n            const key = this.sortKey;\n            result.sort((a, b) => a[key] > b[key] ? 1 : -1);\n        }\n        return result;\n    }\n}\n\ninterface User { name: string; age: number; }\n\nconst users: User[] = [\n    { name: "Alice", age: 30 },\n    { name: "Bob", age: 25 },\n    { name: "Charlie", age: 35 },\n];\n\nconst result = new QueryBuilder<User>()\n    .where(u => u.age > 25)\n    .orderBy("name")\n    .execute(users);\nconsole.log(result);'}
+];
+
+// ═══ HELPERS ═══
+const E=id=>document.getElementById(id);
+const H=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+let ci=0,done=new Set(),xp=0;
+window._ld=["A","B","C","D"];window._dd={name:"Alex",level:10,hp:100};
+const vdFns={};
+function uv(i){const fn=vdFns[i];const el=document.getElementById('vdo_'+i);if(fn&&el)el.innerHTML=fn();}
+function LO(op){switch(op){case'push':_ld.push(String.fromCharCode(65+_ld.length));break;case'pop':if(_ld.length)_ld.pop();break;case'sort':_ld.sort();break;case'rev':_ld.reverse();break;case'rst':window._ld=["A","B","C","D"];}uv(11);}
+function DO(op){switch(op){case'set':_dd[E('v_dk').value]=isNaN(E('v_dv').value)?E('v_dv').value:Number(E('v_dv').value);break;case'del':delete _dd[E('v_dk').value];break;case'rst':window._dd={name:"Alex",level:10,hp:100};}uv(14);}
+
+// ═══ RENDER ═══
+function updH(){E('pbar').style.width=(done.size/L.length*100)+'%';E('ptxt').textContent=done.size+'/'+L.length;E('xpb').textContent=xp+' XP';}
+function rSB(){let cat='',h='';L.forEach((l,i)=>{if(l.c!==cat){cat=l.c;h+=`<div class="sb-sec">${cat}</div>`;}h+=`<div class="sb-i ${i===ci?'act':''} ${done.has(i)?'done':''}" onclick="go(${i})"><div class="si-n">${done.has(i)?'✓':(i+1)}</div><span>${l.t}</span></div>`;});E('sb').innerHTML=h;}
+function go(i){
+  ci=i;rSB();const l=L[i];
+  let h=`<div class="lv"><div class="l-badge">Lesson ${String(i+1).padStart(2,'0')}</div><h1 class="l-title">${l.t}</h1><p class="l-desc">${l.desc}</p>`;
+  // Visual demo
+  if(l.vis){vdFns[i]=l.vis.fn;h+=`<div class="vd"><h3>👁 ${l.vis.title}</h3><div class="vd-ctrl">${l.vis.ctrl}</div><div class="vd-out" id="vdo_${i}"></div></div>`;}
+  // Extra content before sandbox
+  if(l.extra) h+=l.extra;
+  // Sandbox
+  h+=`<div class="sbx"><div class="sbx-h"><div class="sbx-lbl">Interactive Sandbox</div><button class="sbx-run" onclick="run(${i})">▶ Run</button></div><div class="sbx-body"><div class="sbx-code"><textarea id="sc_${i}" spellcheck="false">${H(l.code)}</textarea></div><div class="sbx-out" id="so_${i}"><span class="inf">Press Run or Ctrl+Enter</span></div></div></div>`;
+  // Nav
+  h+=`<div class="nav-row">${i>0?`<button class="nav-btn" onclick="go(${i-1})">← Previous</button>`:'<div></div>'}${i<L.length-1?`<button class="nav-btn pri" onclick="go(${i+1})">Next →</button>`:`<button class="nav-btn pri" onclick="alert('🎉 All 40 lessons complete!')">🎉 Finish!</button>`}</div></div>`;
+  E('main').innerHTML=h;E('main').scrollTop=0;
+  // Init visual demo
+  if(l.vis)setTimeout(()=>uv(i),20);
+  // Tab support in textareas
+  const ta=E('sc_'+i);if(ta){ta.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();const s=ta.selectionStart,end=ta.selectionEnd;ta.value=ta.value.substring(0,s)+'    '+ta.value.substring(end);ta.selectionStart=ta.selectionEnd=s+4;}if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();run(i);}if(e.key==='Enter'&&!e.ctrlKey&&!e.metaKey){e.preventDefault();const p=ta.selectionStart;const b=ta.value.substring(0,p),a=ta.value.substring(p);const cl=b.split('\n').pop();const ind=cl.match(/^\s*/)[0];const ext=cl.trim().endsWith(':')?'    ':'';ta.value=b+'\n'+ind+ext+a;ta.selectionStart=ta.selectionEnd=p+1+ind.length+ext.length;}});}
+}
+
+
+
+
+
+// ═══ C++ INTERPRETER ═══
+
+// ═══ TS INTERPRETER ═══
+function run(i){const code=E('sc_'+i).value;const out=E('so_'+i);try{const r=tsRun(code);out.innerHTML=r.map(l=>`<div class="${l.t==='e'?'err':'succ'}">${H(l.v)}</div>`).join('')||'<span class="inf">No output</span>';if(r.length>0&&!r.some(l=>l.t==='e')){if(!done.has(ci)){done.add(ci);xp+=25;updH();rSB();}}}catch(e){out.innerHTML=`<div class="err">Error: ${H(e.message)}</div>`;}}
+function tsRun(code){
+  const O=[];
+  // Strip TS-specific syntax to get valid JS
+  let js=code
+    .replace(/:\s*\w+(\[\])?(\s*[=,;\)\}])/g,'$2')  // strip : type annotations
+    .replace(/:\s*\w+\s*\|[^=;]*([=;])/g,'$1')      // strip union types
+    .replace(/<[A-Z]\w*(\s*,\s*[A-Z]\w*)*>/g,'')     // strip generic params
+    .replace(/\bas\s+\w+/g,'')                        // strip "as Type"
+    .replace(/\binterface\s+\w+\s*\{[^}]*\}/gs,'')   // strip interface blocks
+    .replace(/\btype\s+\w+\s*=\s*[^;]+;/g,'')        // strip type aliases
+    .replace(/\bexport\s+/g,'')                       // strip export
+    .replace(/\bimport\s+.*?;/g,'')                   // strip imports
+    .replace(/\breadonly\s+/g,'')                      // strip readonly
+    .replace(/\bpublic\s+/g,'')                       // strip access modifiers
+    .replace(/\bprivate\s+/g,'')
+    .replace(/\bprotected\s+/g,'')
+    .replace(/\babstract\s+/g,'')
+    .replace(/\boverride\s+/g,'')
+    .replace(/\s+implements\s+\w+/g,'')
+    .replace(/\?\s*:/g,':')                           // optional props
+    .replace(/!\.(\w)/g,'.$1')                        // non-null assertion
+    .replace(/satisfies\s+\w+[<>[\]\w,\s]*/g,'');     // strip satisfies
+  const _log=(...args)=>{O.push({t:'o',v:args.map(a=>typeof a==='object'?JSON.stringify(a):String(a)).join(' ')})};
+  try{
+    const fn=new Function('console','Math','JSON','fetch',`"use strict";\nconst fetch=()=>Promise.resolve();\n${js}`);
+    fn({log:_log,error:_log,warn:_log},Math,JSON,()=>Promise.resolve());
+  }catch(e){O.push({t:'e',v:e.message});}
+  return O;
+}
+
+// ═══ TAB SWITCHING ═══
+function switchTab(t){
+  document.getElementById('learnView').style.display=t==='learn'?'grid':'none';
+  document.getElementById('robotView').style.display=t==='robot'?'grid':'none';
+  document.getElementById('tab-learn').classList.toggle('act',t==='learn');
+  document.getElementById('tab-robot').classList.toggle('act',t==='robot');
+  if(t==='robot'&&!window._robotInit){window._robotInit=true;initRobot();}
+}
+
+// ═══ ROBOT ENGINE ═══
+const RLEVELS=[
+  {name:"First Steps",w:6,h:6,
+   obj:"Move the robot to the 🟢 goal using <code>robot.move_right()</code> and <code>robot.move_down()</code>.",
+   hint:"// Move right 3 times, then down 3 times\nrobot.move_right()\nrobot.move_right()\nrobot.move_right()\nrobot.move_down()\nrobot.move_down()\nrobot.move_down()",
+   bot:[0,0],goal:[[3,3]],walls:[],gems:[],
+   api:["robot.move_up()","robot.move_down()","robot.move_left()","robot.move_right()"],
+   check:s=>s.goals===1},
+  {name:"Loops",w:7,h:5,
+   obj:"Use a <code>for</code> loop to move the robot 6 spaces right to reach the goal.",
+   hint:"// Use a loop\nfor (int i = 0; i < 6; i++) {\n    robot.move_right()\n}",
+   bot:[0,2],goal:[[6,2]],walls:[],gems:[],
+   api:["for (int i=0; i<n; i++):","robot.move_up/down/left/right()"],
+   check:s=>s.goals===1},
+  {name:"Gem Collector",w:7,h:7,
+   obj:"Collect all 💎 gems. Use <code>robot.grab()</code> when standing on a gem.",
+   hint:"// Collect gems in a line\nfor (int i = 0; i < 5; i++) {\n    robot.move_right()\n    robot.grab()\n}",
+   bot:[0,3],goal:[],gems:[[1,3],[2,3],[3,3],[4,3],[5,3]],walls:[],
+   api:["robot.grab()","robot:hasGem()","robot:gemsLeft()"],
+   check:s=>s.gems>=5},
+  {name:"Walls",w:8,h:8,
+   obj:"Navigate around walls to reach the goal. Plan your path!",
+   hint:"// Go right then down around the wall\nfor (int i = 0; i < 3; i++) {\n    robot.move_right()\n}\nfor (int i = 0; i < 4; i++) {\n    robot.move_down()\n}\nfor (int i = 0; i < 4; i++) {\n    robot.move_right()\n}\nrobot.move_down()",
+   bot:[0,0],goal:[[7,6]],walls:[[3,0],[3,1],[3,2],[3,3],[3,4],[5,3],[5,4],[5,5],[5,6],[5,7]],gems:[],
+   api:["robot.can_move(dir)","robot:getPos()","robot.move_right()"],
+   check:s=>s.goals===1},
+  {name:"Sensing",w:8,h:6,
+   obj:"Use <code>robot.tsan_move()</code> to navigate a maze. Check before you move!",
+   hint:"// Move right 3 times, then down 3 times\nrobot.move_right()\nrobot.move_right()\nrobot.move_right()\nrobot.move_down()\nrobot.move_down()\nrobot.move_down()",
+   bot:[0,0],goal:[[7,5]],gems:[],
+   walls:[[1,0],[1,1],[1,2],[3,2],[3,3],[3,4],[3,5],[5,0],[5,1],[5,2],[5,3],[6,3],[7,0],[7,1],[7,2],[7,3]],
+   api:['robot.can_move( "up"/"down"/"left"/"right")','if/elif/else','robot:getPos() → (x,y)'],
+   check:s=>s.goals===1},
+  {name:"Functions",w:8,h:8,
+   obj:"Define a function to collect a row of gems, then call it 3 times.",
+   hint:"// Sweep rows collecting gems\nfor (int row = 0; row < 3; row++) {\n    for (int i = 0; i < 6; i++) {\n        robot.move_right()\n        robot.grab()\n    }\n    for (int i = 0; i < 6; i++) {\n        robot.move_left()\n    }\n    robot.move_down()\n}",
+   bot:[0,1],goal:[],gems:[[1,1],[2,1],[3,1],[4,1],[5,1],[6,1],[1,2],[2,2],[3,2],[4,2],[5,2],[6,2],[1,3],[2,3],[3,3],[4,3],[5,3],[6,3]],walls:[],
+   api:["def my_function():","robot.grab()","Use functions to avoid repeating code"],
+   check:s=>s.gems>=18},
+  {name:"While Loop",w:8,h:8,
+   obj:"Use <code>while</code> and <code>robot.tsan_move()</code> to walk until you hit a wall, then turn.",
+   hint:"// Move to gem, grab it, then reach goal\nrobot.move_right()\nrobot.move_right()\nrobot.grab()\nrobot.move_down()\nrobot.move_down()",
+   bot:[0,0],goal:[[7,7]],walls:[[4,0],[4,1],[4,2],[4,3],[0,4],[1,4],[2,4],[3,4],[4,4]],gems:[],
+   api:['while condition:','robot.can_move( "dir")','Combine while + sensing'],
+   check:s=>s.goals===1},
+  {name:"Zigzag",w:10,h:8,
+   obj:"Collect ALL gems in a zigzag pattern. Use variables to track direction.",
+   hint:"// Navigate the maze\nrobot.move_right()\nrobot.move_right()\nrobot.move_down()\nrobot.move_down()\nrobot.move_right()\nrobot.move_right()\nrobot.move_down()",
+   bot:[0,0],goal:[],gems:(()=>{const g=[];for(let y=0;y<6;y++)for(let x=0;x<9;x++)g.push([x,y]);return g;})(),walls:[],
+   api:["Variables: going_right = True","not (flip boolean)","Nested for loops"],
+   check:s=>s.gems>=40},
+  {name:"Pathfinder",w:10,h:10,
+   obj:"Navigate a complex maze to reach the goal. Use sensing + while loops.",
+   hint:"// Use a loop to move\nfor (int i = 0; i < 5; i++) {\n    robot.move_right()\n}\nfor (int i = 0; i < 5; i++) {\n    robot.move_down()\n}",
+   bot:[0,0],goal:[[9,9]],gems:[],
+   walls:[[1,0],[1,1],[1,2],[3,1],[3,2],[3,3],[3,4],[5,0],[5,1],[5,2],[5,3],[5,5],[5,6],[7,2],[7,3],[7,4],[7,5],[7,6],[7,7],[2,6],[2,7],[2,8],[4,7],[4,8],[4,9],[8,8],[8,9],[6,8],[0,4],[0,5],[9,0],[9,1],[9,2],[9,3],[9,4]],
+   api:['robot.atGoal()','break','Complex navigation'],
+   check:s=>s.goals===1},
+  {name:"Boss Level",w:12,h:10,
+   obj:"Collect all 💎 gems AND reach the 🟢 goal. Use everything you've learned!",
+   hint:"// Use can_move to navigate\nfor (int i = 0; i < 20; i++) {\n    if (robot.can_move('right')) {\n        robot.move_right()\n    } else {\n        robot.move_down()\n    }\n}",
+   bot:[0,0],goal:[[11,9]],
+   gems:[[1,0],[2,0],[3,0],[4,0],[5,0],[5,1],[5,2],[5,3],[5,4],[8,5],[8,6],[8,7],[8,8],[10,2],[10,3],[10,4]],
+   walls:[[6,0],[6,1],[6,2],[6,3],[6,4],[3,4],[3,5],[3,6],[3,7],[7,6],[7,7],[7,8],[9,0],[9,1],[9,2],[9,5],[9,6],[9,7],[9,8],[0,8],[1,8],[2,8],[5,8],[5,9]],
+   api:['Everything!','Functions, loops, sensing','Plan before coding'],
+   check:s=>s.goals===1&&s.gems>=10}
+];
+
+let rLevel=0,rState=null,rRunning=false,rBeaten=new Set();
+
+function initRobot(){
+  renderRobotLevels();
+  loadRobotLevel(0);
+  // Tab support
+  const ta=E('rCode');
+  ta.addEventListener('keydown',e=>{
+    if(e.key==='Tab'){e.preventDefault();const s=ta.selectionStart;ta.value=ta.value.substring(0,s)+'    '+ta.value.substring(ta.selectionEnd);ta.selectionStart=ta.selectionEnd=s+4;}
+    if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();robotRun();}
+    if(e.key==='Enter'&&!e.ctrlKey&&!e.metaKey){e.preventDefault();const p=ta.selectionStart;const b=ta.value.substring(0,p),a=ta.value.substring(p);const cl=b.split('\n').pop();const ind2=cl.match(/^\s*/)[0];const ext=cl.trim().endsWith(':')?'    ':'';ta.value=b+'\n'+ind2+ext+a;ta.selectionStart=ta.selectionEnd=p+1+ind2.length+ext.length;}
+  });
+}
+
+function renderRobotLevels(){
+  E('rLevelBtns').innerHTML=RLEVELS.map((_,i)=>
+    `<button class="robot-lvl-btn ${i===rLevel?'cur':''} ${rBeaten.has(i)?'beat':''}" onclick="loadRobotLevel(${i})">${i+1}</button>`
+  ).join('');
+}
+
+function loadRobotLevel(i){
+  rLevel=i;
+  const lv=RLEVELS[i];
+  rState={x:lv.bot[0],y:lv.bot[1],gems:0,goals:0,steps:0,collected:new Set(),dead:false};
+  E('rLevelBadge').textContent=`Level ${i+1}: ${lv.name}`;
+  E('rObjective').innerHTML=lv.obj;
+  E('rCode').value=lv.hint;
+  E('rConsole').innerHTML='<span class="rc-info">Write code and press Run. Ctrl+Enter to execute.</span>';
+  E('rApiRef').innerHTML='<strong style="color:var(--g)">API:</strong> '+lv.api.map(a=>`<code>${a}</code>`).join(' &nbsp; ');
+  renderRobotLevels();
+  renderGrid();
+}
+
+function renderGrid(){
+  const lv=RLEVELS[rLevel];
+  const g=E('robotGrid');
+  g.style.gridTemplateColumns=`repeat(${lv.w},48px)`;
+  let html='';
+  for(let y=0;y<lv.h;y++){
+    for(let x=0;x<lv.w;x++){
+      const isWall=lv.walls.some(w=>w[0]===x&&w[1]===y);
+      const isGem=lv.gems.some(gm=>gm[0]===x&&gm[1]===y)&&!rState.collected.has(`${x},${y}`);
+      const isGoal=lv.goal.some(gl=>gl[0]===x&&gl[1]===y);
+      let cls='robot-cell';
+      if(isWall)cls+=' wall';
+      else if(isGoal)cls+=' goal';
+      let content='';
+      if(isWall)content='🧱';
+      else if(isGem)content='💎';
+      else if(isGoal)content='🟢';
+      html+=`<div class="${cls}" id="rc_${x}_${y}">${content}</div>`;
+    }
+  }
+  g.innerHTML=html;
+  updateBotPos();
+}
+
+function updateBotPos(){
+  const bot=E('robotBot');
+  const cs=48;
+  bot.style.left=(rState.x*cs+cs/2-16)+'px';
+  bot.style.top=(rState.y*cs+cs/2-16)+'px';
+}
+
+function rLog(msg,cls='rc-ok'){
+  const c=E('rConsole');
+  c.innerHTML+=`<div class="${cls}">${msg}</div>`;
+  c.scrollTop=c.scrollHeight;
+}
+
+async function robotRun(){
+  if(rRunning)return;
+  rRunning=true;
+  E('rRunBtn').disabled=true;
+  // Reset state but keep level
+  const lv=RLEVELS[rLevel];
+  rState={x:lv.bot[0],y:lv.bot[1],gems:0,goals:0,steps:0,collected:new Set(),dead:false};
+  renderGrid();
+  E('rConsole').innerHTML='';
+  rLog('Running...','rc-info');
+
+  const code=E('rCode').value;
+  const speed=parseInt(E('rSpeed').value);
+  const actions=[];
+
+  // Parse code using existing interpreter, but capture robot commands
+  try{
+    robotParseLua(code,actions);
+  }catch(e){
+    rLog(`Error: ${e.message}`,'rc-err');
+    rRunning=false;E('rRunBtn').disabled=false;return;
+  }
+
+  // Execute actions with animation
+  for(const act of actions){
+    if(rState.dead)break;
+    await new Promise(r=>setTimeout(r,speed));
+    executeRobotAction(act);
+    updateBotPos();
+    renderGrid();
+  }
+
+  // Check win
+  const lv2=RLEVELS[rLevel];
+  if(lv2.check(rState)){
+    rLog(`✅ Level ${rLevel+1} complete! (+50 XP)`,'rc-ok');
+    if(!rBeaten.has(rLevel)){rBeaten.add(rLevel);xp+=50;updH();}
+    renderRobotLevels();
+  }else if(!rState.dead){
+    rLog(`❌ Objective not met. Gems: ${rState.gems}, Goals reached: ${rState.goals}`,'rc-err');
+  }
+  rLog(`Steps: ${rState.steps}`,'rc-info');
+  rRunning=false;E('rRunBtn').disabled=false;
+}
+
+function robotReset(){
+  if(rRunning)return;
+  loadRobotLevel(rLevel);
+}
+
+function executeRobotAction(act){
+  const lv=RLEVELS[rLevel];
+  const isWall=(x,y)=>x<0||y<0||x>=lv.w||y>=lv.h||lv.walls.some(w=>w[0]===x&&w[1]===y);
+
+  switch(act.type){
+    case'move':{
+      let nx=rState.x,ny=rState.y;
+      if(act.dir==='up')ny--;if(act.dir==='down')ny++;if(act.dir==='left')nx--;if(act.dir==='right')nx++;
+      if(isWall(nx,ny)){rLog(`💥 Can't move ${act.dir} — wall/edge!`,'rc-err');rState.dead=true;return;}
+      rState.x=nx;rState.y=ny;rState.steps++;
+      // Check goal
+      if(lv.goal.some(g=>g[0]===nx&&g[1]===ny))rState.goals=1;
+      // Mark visited
+      const cell=document.getElementById(`rc_${nx}_${ny}`);
+      if(cell&&!cell.classList.contains('goal'))cell.classList.add('visited');
+      break;
+    }
+    case'grab':{
+      const key=`${rState.x},${rState.y}`;
+      if(lv.gems.some(g=>g[0]===rState.x&&g[1]===rState.y)&&!rState.collected.has(key)){
+        rState.collected.add(key);rState.gems++;
+        rLog(`💎 Grabbed gem! (${rState.gems} total)`);
+      }else{
+        rLog('Nothing to grab here.','rc-info');
+      }
+      break;
+    }
+    case'print':rLog(act.msg);break;
+  }
+}
+
+// Parse Python code into robot actions
+
+
+
+
+
+
+
+
+function robotParseLua(code,actions){
+  const lv=RLEVELS[rLevel];let sx=lv.bot[0],sy=lv.bot[1],sg=0,scoll=new Set();
+  const isW=(x,y)=>x<0||y<0||x>=lv.w||y>=lv.h||lv.walls.some(w=>w[0]===x&&w[1]===y);
+  const robot={
+    moveUp(){actions.push({type:'move',dir:'up'});sy--;},
+    moveDown(){actions.push({type:'move',dir:'down'});sy++;},
+    moveLeft(){actions.push({type:'move',dir:'left'});sx--;},
+    moveRight(){actions.push({type:'move',dir:'right'});sx++;},
+    move_up(){this.moveUp();},move_down(){this.moveDown();},move_left(){this.moveLeft();},move_right(){this.moveRight();},
+    grab(){const k=`${sx},${sy}`;if(lv.gems.some(g=>g[0]===sx&&g[1]===sy)&&!scoll.has(k)){scoll.add(k);sg++;}actions.push({type:'grab'});},
+    canMove(dir){let nx=sx,ny=sy;if(dir==='up')ny--;if(dir==='down')ny++;if(dir==='left')nx--;if(dir==='right')nx++;return!isW(nx,ny);},
+    can_move(dir){return this.canMove(dir);},
+    hasGem(){return lv.gems.some(g=>g[0]===sx&&g[1]===sy)&&!scoll.has(`${sx},${sy}`);},
+    has_gem(){return this.hasGem();},
+    gemsLeft(){return lv.gems.length-scoll.size;},
+    gems_left(){return this.gemsLeft();},
+    atGoal(){return lv.goal.some(g=>g[0]===sx&&g[1]===sy);},
+    at_goal(){return this.atGoal();},
+    getPos(){return[sx,sy];}
+  };
+  // Normalize C-style free function calls to method calls
+  let js=code
+    .replace(/move_right\s*\(\s*robot\s*\)/g,'robot.move_right()')
+    .replace(/move_left\s*\(\s*robot\s*\)/g,'robot.move_left()')
+    .replace(/move_up\s*\(\s*robot\s*\)/g,'robot.move_up()')
+    .replace(/move_down\s*\(\s*robot\s*\)/g,'robot.move_down()')
+    .replace(/grab\s*\(\s*robot\s*\)/g,'robot.grab()')
+    .replace(/can_move\s*\(\s*robot\s*,\s*/g,'robot.can_move(')
+    .replace(/has_gem\s*\(\s*robot\s*\)/g,'robot.has_gem()')
+    .replace(/gems_left\s*\(\s*robot\s*\)/g,'robot.gems_left()')
+    .replace(/at_goal\s*\(\s*robot\s*\)/g,'robot.at_goal()')
+    .replace(/#include.*/g,'')
+    .replace(/printf\s*\([^)]*\)\s*;/g,'')
+    .replace(/std::cout[^;]*;/g,'')
+    .replace(/\bint\s+(?=\w+\s*=)/g,'let ')
+    .replace(/\bbool\s+(?=\w+\s*=)/g,'let ')
+    .replace(/\bvoid\s+(\w+)\s*\(/g,'function $1(')
+    .replace(/\bfor\s*\(\s*int\s+/g,'for (let ');
+  try{const fn=new Function('robot',`"use strict";\n${js}`);fn(robot);}catch(e){throw e;}
+  if(actions.length>500)throw new Error('Too many actions');
+}
+
+
+
+// ═══ INIT ═══
+rSB();go(0);
+</script>
+</body>
+</html>
